@@ -1,18 +1,16 @@
+
 name: Build Siftbound JARs
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Check out source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java 21
@@ -21,20 +19,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 9.2
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '9.2'
 
       - name: Build Paper plugin and Fabric mod
         run: gradle :paper:build :fabric:build --no-daemon
 
-      - name: Upload compiled JARs
+      - name: Upload JAR files
         uses: actions/upload-artifact@v4
         with:
-          name: Siftbound-1.21.11-JARs
+          name: Siftbound-JARs
           path: |
             paper/build/libs/*.jar
             fabric/build/libs/*.jar
           if-no-files-found: error
-          retention-days: 14
