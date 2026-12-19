@@ -44,7 +44,7 @@ public final class SiftboundPlugin extends JavaPlugin implements Listener {
 
     @Override public void onDisable() { savePending(); }
 
-    private boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+   public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
             sender.sendMessage(ChatColor.LIGHT_PURPLE + "Siftbound commands:");
             sender.sendMessage(ChatColor.GRAY + "/siftbound book - get a Siftbound Tome");
